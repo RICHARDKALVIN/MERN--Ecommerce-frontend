@@ -1,19 +1,28 @@
 import {HeaderComponent} from '../components/HeaderComponent'
-import { products } from '../starting code/data/products';
+import {useEffect ,useState} from 'react';
+
 import axios from 'axios';
 import './HomePage.css';
 
 export function HomePage(){
+  
+  const [products ,setProducts] =useState([]);
+  const [cart ,setCart]=useState([]);
+
+  useEffect(()=>{
    axios.get('http://localhost:3000/api/products')
     .then((response)=>{
-       console.log(response.data);
-    })
+       setProducts(response.data);
+    });
+    axios.get('http://localhost:3000/api/cart-items')
+    .then((cart)=>{setCart(cart.data) })
+  } ,[] );
 
     return (
      <>
         <title>Ecommerce Project</title>
         
-        <HeaderComponent/>
+        <HeaderComponent cart={cart}/>
         <div className="home-page">
       <div className="products-grid">
         
