@@ -1,16 +1,24 @@
 import { HeaderComponent } from '../components/HeaderComponent';
 import axios from 'axios'
 import dayjs from 'dayjs'
+import {money} from '../utils/money';
 import { useState,useEffect } from 'react';
 import './Checkout-header.css';
 import './Checkout-page.css';
 export function CheckoutPage({cart}){
+  const [paymentsummery ,setPaymentSummery] =useState(null);
 
   const [deliveryOptions,setDeliveryOptions] =useState([]);
   useEffect(()=>{
     axios.get('api/delivery-options?expand=estimatedDeliveryTime')
     .then((respone)=>{
       setDeliveryOptions(respone.data);
+    });
+
+    axios.get('api/payment-summary')
+    .then((respone)=>{
+      setPaymentSummery(respone.data);
+      
     });
   },[]);
  
@@ -104,6 +112,8 @@ return (
             })
           }
 
+          
+
          
         </div>
 
@@ -112,34 +122,43 @@ return (
               Payment Summary
             </div>
 
-            <div className="payment-summary-row">
-              <div>Items (3):</div>
-              <div className="payment-summary-money">$42.75</div>
+            {paymentsummery &&(
+              <>
+              <div className="payment-summary-row">
+              <div>Items ({paymentsummery.totalItems}):</div>
+              <div className="payment-summary-money">${money(paymentsummery.productCostCents)}</div>
             </div>
 
             <div className="payment-summary-row">
               <div>Shipping &amp; handling:</div>
-              <div className="payment-summary-money">$4.99</div>
+              <div className="payment-summary-money">₹{money(paymentsummery.shippingCostCents)}</div>
             </div>
 
             <div className="payment-summary-row subtotal-row">
               <div>Total before tax:</div>
-              <div className="payment-summary-money">$47.74</div>
+              <div className="payment-summary-money">₹{money(paymentsummery.totalCostBeforeTaxCents)}</div>
             </div>
 
             <div className="payment-summary-row">
               <div>Estimated tax (10%):</div>
-              <div className="payment-summary-money">$4.77</div>
+              <div className="payment-summary-money">₹{money(paymentsummery.taxCents)}</div>
             </div>
 
             <div className="payment-summary-row total-row">
               <div>Order total:</div>
-              <div className="payment-summary-money">$52.51</div>
+              <div className="payment-summary-money">${paymentsummery.taxCents}</div>
             </div>
 
             <button className="place-order-button button-primary">
               Place your order
             </button>
+            </>
+            
+          )
+
+          }
+
+            
         </div>
       </div>
     </div>
