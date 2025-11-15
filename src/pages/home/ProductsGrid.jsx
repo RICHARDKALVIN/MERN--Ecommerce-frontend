@@ -1,29 +1,7 @@
-import {HeaderComponent} from '../components/HeaderComponent'
-import {useEffect ,useState} from 'react';
-
-import axios from 'axios';
-import './HomePage.css';
-
-export function HomePage({cart}){
-  
-  const [products ,setProducts] =useState([]);
-  
-
-  useEffect(()=>{
-   axios.get('/api/products')
-    .then((response)=>{
-       setProducts(response.data);
-    });
-    
-  } ,[] );
-
+export function ProductsGrid({products}){
     return (
-     <>
-        <title>Ecommerce Project</title>
-        
-        <HeaderComponent cart={cart}/>
-        <div className="home-page">
-      <div className="products-grid">
+
+        <div className="products-grid">
         
         { products.map((product)=>{
           return (
@@ -84,7 +62,5 @@ export function HomePage({cart}){
 
 
       </div>
-        </div>
-    </>
     );
 }
