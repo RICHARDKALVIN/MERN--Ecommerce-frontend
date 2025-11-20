@@ -1,10 +1,10 @@
 import {HeaderComponent} from '../../components/HeaderComponent'
 import {useEffect ,useState} from 'react';
-import { ProductsGrid } from './productsGrid';
+import { ProductsGrid } from './ProductsGrid';
 import axios from 'axios';
 import './HomePage.css';
 
-export function HomePage({cart}){
+export function HomePage({cart,loadCart}){
   
   const [products ,setProducts] =useState([]);
   
@@ -28,7 +28,7 @@ export function HomePage({cart}){
         
         <HeaderComponent cart={cart}/>
         <div className="home-page">
-         <ProductsGrid  products={products}/>
+         <ProductsGrid  products={products} loadCart={loadCart}/>
         </div>
     </>
     );

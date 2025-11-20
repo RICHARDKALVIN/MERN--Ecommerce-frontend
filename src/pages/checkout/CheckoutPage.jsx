@@ -5,7 +5,7 @@ import { PaymentSummery } from './PaymentSummary';
 import { useState,useEffect } from 'react';
 import './Checkout-header.css';
 import './Checkout-page.css';
-export function CheckoutPage({cart}){
+export function CheckoutPage({cart,loadCart}){
   const [paymentsummery ,setPaymentSummery] =useState(null);
 
   const [deliveryOptions,setDeliveryOptions] =useState([]);
@@ -20,7 +20,7 @@ export function CheckoutPage({cart}){
       setPaymentSummery(respone.data);
       
     });
-  },[]);
+  },[cart]);
  
 
 return (
@@ -32,7 +32,7 @@ return (
       <div className="page-title">Review your order</div>
 
       <div className="checkout-grid">
-        <OrderSummary cart={cart} deliveryOptions={deliveryOptions}/>
+        <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
          < PaymentSummery  paymentsummery={paymentsummery } />
         
       </div>
