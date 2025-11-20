@@ -33,7 +33,7 @@ return (
 
       <div className="checkout-grid">
         <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
-         < PaymentSummery  paymentsummery={paymentsummery } />
+         < PaymentSummery  paymentsummery={paymentsummery} loadCart={loadCart} />
         
       </div>
     </div>
