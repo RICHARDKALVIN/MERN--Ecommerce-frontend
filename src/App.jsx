@@ -3,8 +3,8 @@ import { useEffect,useState } from 'react'
 import axios from 'axios'
 import {HomePage} from './pages/home/HomePage'
 import { CheckoutPage } from './pages/checkout/CheckoutPage'
-import {OrderPage} from './pages/OrderPage'
-import { TrackingPage } from './pages/TrackingPage'
+import {OrderPage} from './pages/order/OrderPage'
+import { TrackingPage } from './pages/tracking/TrackingPage'
 import './App.css'
 
 
@@ -12,8 +12,12 @@ function App() {
  const [cart ,setCart]=useState([]);
 
  useEffect(()=>{
-  axios.get('/api/cart-items?expand=product')
-    .then((cart)=>{setCart(cart.data) });
+
+  const fetchAppData = async ()=> {
+  const cart= await axios.get('/api/cart-items?expand=product');
+  setCart(cart.data);
+  }
+  fetchAppData();
    
 
  },[]);
@@ -24,7 +28,7 @@ function App() {
       <Route index element={ <HomePage cart={cart}/>}/>
       <Route path='/checkout' element={<CheckoutPage cart={cart} />} />
       <Route path='/orders' element={<OrderPage cart={cart} />} ></Route>
-      <Route path='/tracking' element={<TrackingPage/>} />
+      <Route path='/tracking/:orderId/:productId' element={<TrackingPage cart={cart}/>} />
 
     </Routes>
    

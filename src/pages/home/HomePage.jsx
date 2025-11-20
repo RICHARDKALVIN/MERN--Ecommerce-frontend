@@ -10,10 +10,15 @@ export function HomePage({cart}){
   
 
   useEffect(()=>{
-   axios.get('/api/products')
-    .then((response)=>{
-       setProducts(response.data);
-    });
+    async function getP() {
+      const response = await axios.get('/api/products');
+      setProducts(response.data);
+      
+    }
+    getP();
+    
+    
+   
     
   } ,[] );
 
