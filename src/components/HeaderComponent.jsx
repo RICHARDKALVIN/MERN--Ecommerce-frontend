@@ -1,11 +1,22 @@
-import {Link} from 'react-router'
+import {  useRef,useState } from 'react';
+import {Link} from 'react-router';
+import { useNavigate } from 'react-router';
 import './header.css'
 export function HeaderComponent ({cart}){
+const navigate=useNavigate();
   let totalQuantity =0;
   if(Array.isArray(cart)){
   cart.forEach((cartItem)=>{
     totalQuantity+= cartItem.quantity;
   });
+}
+const inputElm = useRef(null);
+const [currSearchText,setSearchText] = useState('');
+const runSearchPage =()=>{
+  setSearchText(inputElm.current.value);
+}
+const renderSearchPage=()=>{
+  navigate(`/?search=${currSearchText}`);
 }
     return (
         <>
@@ -20,9 +31,16 @@ export function HeaderComponent ({cart}){
       </div>
 
       <div className="middle-section">
-        <input className="search-bar" type="text" placeholder="Search" />
+        <input 
+        className="search-bar"
+         type="text"
+          placeholder="Search"
+           onChange={runSearchPage}
+            ref={ inputElm} />
 
-        <button className="search-button">
+        <button
+         className="search-button"
+          onClick={renderSearchPage}>
           <img className="search-icon" src="images/icons/search-icon.png" />
         </button>
       </div>

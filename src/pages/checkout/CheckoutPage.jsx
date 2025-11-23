@@ -15,11 +15,16 @@ export function CheckoutPage({cart,loadCart}){
       setDeliveryOptions(respone.data);
     });
 
+    
+  },[]);
+
+  useEffect(()=>{
     axios.get('api/payment-summary')
     .then((respone)=>{
       setPaymentSummery(respone.data);
       
     });
+
   },[cart]);
  
 

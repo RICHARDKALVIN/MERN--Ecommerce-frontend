@@ -1,7 +1,7 @@
 
 import { OrderHeader } from "./OrderHeader.jsx";
 import { OrderDetailGrid } from "./OrderDetailGrid.jsx";
-export function OrderGrid({currOrder}){
+export function OrderGrid({currOrder,loadCart}){
     return (
         <div className="orders-grid">
                 {
@@ -10,7 +10,7 @@ export function OrderGrid({currOrder}){
                       <div key={order.id} className="order-container">
         
                      <OrderHeader order={order} />
-                      <OrderDetailGrid order={order}/>
+                      <OrderDetailGrid order={order} loadCart={loadCart}/>
                 </div>
         
                     );

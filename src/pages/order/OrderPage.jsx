@@ -3,8 +3,8 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import {HeaderComponent} from '../../components/HeaderComponent'
 import { OrderGrid } from './OrderGrid';
-
-export function OrderPage({cart}){
+window.axios = axios;
+export function OrderPage({cart,loadCart}){
   const [currOrder, setOrder] = useState([]);
   useEffect(()=>{
     const getO =async ()=>{
@@ -23,7 +23,7 @@ export function OrderPage({cart}){
     <div className="orders-page">
       <div className="page-title">Your Orders</div>
 
-      <OrderGrid currOrder={currOrder}/>
+      <OrderGrid currOrder={currOrder} loadCart={loadCart}/>
     </div>
         </>
 
